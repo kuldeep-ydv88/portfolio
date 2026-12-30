@@ -12,7 +12,7 @@ export default function Navbar() {
   useEffect(() => {
     document.documentElement.classList.toggle(
       "dark",
-      localStorage.theme === "dark",
+      localStorage.theme !== "light",
     );
   }, []);
   function toggle() {

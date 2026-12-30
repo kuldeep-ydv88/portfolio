@@ -16,22 +16,7 @@ export default function LenisScroll() {
         .timeline({ defaults })
         .from("h1 b", { yPercent: 104, stagger: 0.11 })
         .from(".intro", { opacity: 0, y: 18, stagger: 0.13 }, 0)
-        .from(".portrait", { clipPath: "inset(100% -30% -20% -20%)" }, 0.08)
-        .from(
-          ".star",
-          { scale: 0, rotation: -100, ease: "back.out(1.6)" },
-          0.42,
-        );
-      gsap.to(".star", {
-        rotation: 160,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "header",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
+        .from(".portrait", { clipPath: "inset(100% -30% -20% -20%)" }, 0.08);
       gsap.from(".progress", {
         scaleX: 0,
         ease: "none",
