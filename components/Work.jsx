@@ -1,57 +1,38 @@
+import { Wrench, Building2, ShoppingBag } from "lucide-react";
+const projects = [
+  [
+    Wrench,
+    "Field Service Management",
+    "I connected work orders, technician assignments, vendor records and payments so teams could track each job through billing. I also tuned MySQL queries and resolved production issues.",
+    "Spring Boot · Hibernate · MySQL · AWS",
+  ],
+  [
+    Building2,
+    "Smart Estate",
+    "I built a calendar for property visits and a rules editor that lets brokers distribute leads by daily, weekly or monthly employee quotas.",
+    "Angular Material · Java · REST APIs",
+  ],
+  [
+    ShoppingBag,
+    "E-commerce Platform",
+    "I built search, wishlists and order tracking for shoppers. For store managers, I built a dashboard to manage products and compare sales using interactive charts.",
+    "Angular · Chart.js · REST APIs",
+  ],
+];
 export default function Work() {
-    const work = [
-        {
-            name: 'Assent MedTech',
-            icon: '/portfolio/assets/work-1.png',
-            description: 'Healthcare Platform',
-            link: '',
-        },
-        {
-            name: 'Smart Estate',
-            icon: '/portfolio/assets/work-2.png',
-            description: 'Real Estate Management',
-            link: '',
-        },
-        {
-            name: 'E-Commerce Platform',
-            icon: '/portfolio/assets/work-3.png',
-            description: 'Multi-Tenant Web App',
-            link: '',
-        },
-        {
-            name: 'API Development',
-            icon: '/portfolio/assets/work-4.png',
-            description: 'REST APIs & Microservices',
-            link: '',
-        }
-    ];
-    return (
-        <div id="work" className="w-full px-4 sm:px-8 lg:px-[12%] py-10 scroll-mt-20">
-            <h4 className="text-center mb-2 text-base sm:text-lg font-Ovo">My portfolio</h4>
-            <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-Ovo">My latest work</h2>
-            <p className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo text-sm sm:text-base">Welcome to my portfolio! Explore a collection of projects showcasing my expertise in full-stack development with Java, Spring Boot, Angular, and multi-tenant platform architecture.</p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-auto my-10 gap-5 dark:text-black">
-                {work.map((work) => (
-                    <div key={work.name} className="aspect-square bg-no-repeat bg-cover bg-center rounded-lg relative cursor-pointer group" style={{ backgroundImage: `url(${work.icon})` }}>
-                        <div className="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-2 sm:py-3 px-3 sm:px-5 flex items-center justify-between duration-500 group-hover:bottom-7">
-                            <div>
-                                <h2 className="font-semibold text-sm sm:text-base">{work.name}</h2>
-                                <p className="text-xs sm:text-sm text-gray-700">{work.description}</p>
-                            </div>
-                            <div className="border rounded-full border-black w-8 sm:w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
-                                <img src="/portfolio/assets/send-icon.png" alt="" className="w-4 sm:w-5" />
-                            </div>
-                        </div>
-                    </div>
-                ))}
-            </div>
-            <a href="#" className="w-max flex items-center justify-center gap-2 text-sm sm:text-base text-gray-700 border border-gray-300 dark:border-white/25 hover:bg-slate-100/70 dark:hover:bg-darkHover rounded-full py-2 px-6 sm:px-8 mx-auto my-10 sm:my-20 duration-300 dark:text-white">
-                Show more
-                <img src="/portfolio/assets/right-arrow-bold.png" alt="" className="w-4 dark:hidden" />
-                <img src="/portfolio/assets/right-arrow-bold-dark.png" alt="" className="w-4 hidden dark:block" />
-            </a>
-
-        </div>
-    )
+  return (
+    <section className="wrap block" id="work">
+      <h2>Selected projects</h2>
+      <div className="cards">
+        {projects.map(([Icon, title, body, stack]) => (
+          <article key={title}>
+            <Icon />
+            <h3>{title}</h3>
+            <p>{body}</p>
+            <strong>{stack}</strong>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
 }
