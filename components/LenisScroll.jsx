@@ -22,7 +22,9 @@ export default function LenisScroll() {
         ease: "none",
         scrollTrigger: { start: 0, end: "max", scrub: true },
       });
-      for (const el of document.querySelectorAll("h2,article")) {
+      for (const el of document.querySelectorAll(
+        "h2,article:not(.projects article),.filters",
+      )) {
         gsap.from(el, {
           ...defaults,
           y: 38,
@@ -30,7 +32,21 @@ export default function LenisScroll() {
           scrollTrigger: { trigger: el, start: "top 95%", once: true },
         });
       }
-      return () => lenis.destroy();
+      for (const list of document.querySelectorAll(".skills ul")) {
+        gsap.from(list.querySelectorAll("li"), {
+          opacity: 0,
+          y: 8,
+          stagger: 0.055,
+          duration: 0.4,
+          scrollTrigger: { trigger: list, start: "top 94%", once: true },
+        });
+      }
+      const observer = new ResizeObserver(() => ScrollTrigger.refresh());
+      observer.observe(document.querySelector("main"));
+      return () => {
+        observer.disconnect();
+        lenis.destroy();
+      };
     });
     return () => media.revert();
   }, []);

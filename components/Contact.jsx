@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Social from "./Social";
 import emailjs from "@emailjs/browser";
 
 export default function Contact() {
@@ -31,6 +32,11 @@ export default function Contact() {
   return (
     <section id="contact" className="wrap block">
       <h2>Get in touch</h2>
+      <p>
+        Have a Java, Angular or cloud engineering role in mind? Tell me about
+        your team and the problem you’re solving.
+      </p>
+      <Social />
       <a href="mailto:kuldeepyadav32.work@gmail.com">
         kuldeepyadav32.work@gmail.com ↗
       </a>
@@ -65,6 +71,7 @@ export default function Contact() {
         ></textarea>
 
         <button
+          disabled={result === "Sending..."}
           type="submit"
           className="py-2 px-6 sm:px-8 w-max flex items-center gap-2 text-sm sm:text-base bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500"
         >

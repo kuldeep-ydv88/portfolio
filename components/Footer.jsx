@@ -1,13 +1,21 @@
+import Social from "./Social";
+import { links } from "./portfolio";
 export default function Footer() {
   return (
-    <footer className="wrap rail">
-      <a href="#top">© Kuldeep Yadav ↑</a>
-      <span>
-        <a href="https://github.com/kuldeep-ydv88">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/kuldeep-yadav-3b0a1017b/">
-          LinkedIn ↗
-        </a>
-      </span>
+    <footer className="wrap">
+      <div className="footlinks">
+        {Object.entries(links).map(([id, text]) => (
+          <a key={id} href={"#" + id}>
+            {text}
+          </a>
+        ))}
+        <a href="#contact">Contact</a>
+      </div>
+      <div className="rail">
+        <span>© {new Date().getFullYear()} Kuldeep Yadav</span>
+        <Social />
+        <a href="#top">Back to top ↑</a>
+      </div>
     </footer>
   );
 }

@@ -20,7 +20,7 @@ export default function Waves({ running }) {
     function draw() {
       const t = clock.current;
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "#abffed";
+      ctx.fillStyle = "#c5deff";
       for (const [x, y, z] of stars) {
         ctx.globalAlpha = 0.36 + 0.3 * Math.sin(6 * z + t);
         ctx.beginPath();
@@ -35,7 +35,7 @@ export default function Waves({ running }) {
       }
       // Sample two ribbons along their length. Vary phase across the strands to create folds.
       for (let band = 0; band < 2; band++) {
-        ctx.strokeStyle = band ? "#51f9c3" : "#519fff";
+        ctx.strokeStyle = band ? "#349cff" : "#9c78ff";
         const strands = width < 700 ? 20 : 36;
         for (let j = 0; j < strands; j++) {
           const f = j / strands;

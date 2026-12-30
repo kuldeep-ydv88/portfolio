@@ -3,12 +3,13 @@ import Image from "next/image";
 import { ArrowDownRight, Download, ArrowDown, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import Social from "./Social";
 import Waves from "./Waves";
 
 const slides = [
   [
     "Profile",
-    "Senior Developer & Project Coordinator",
+    "Senior Software Engineer · Full Stack Developer",
     "I build full-stack applications with Java and Angular, and lead teams from the first client meeting to deployment on AWS.",
   ],
   [
@@ -107,7 +108,7 @@ export default function Header() {
       <div className="wrap hero">
         <div>
           <p className="label intro">
-            <i /> Java · Spring Boot · Angular · AWS
+            <i /> Contact me about engineering roles
           </p>
           <h1>
             <span>
@@ -134,9 +135,10 @@ export default function Header() {
               href="/portfolio/resume/Kuldeep-Yadav-Resume.pdf"
               download
             >
-              Résumé <Download />
+              Download résumé <Download />
             </a>
           </div>
+          <Social />
         </div>
         <div className="portrait">
           <div className="photo">

@@ -1,13 +1,23 @@
 "use client";
 import { useState, useEffect } from "react";
 import { Sun, Moon, Menu, X, ArrowUpRight } from "lucide-react";
-const links = {
-  top: "Home",
-  about: "Experience",
-  work: "Projects",
-  services: "Skills",
-};
+import { links } from "./portfolio";
 export default function Navbar() {
+  const [active, setActive] = useState("top");
+  useEffect(() => {
+    const sections = Object.keys(links).map((id) =>
+      document.getElementById(id),
+    );
+    function update() {
+      const section = sections
+        .filter((el) => el.getBoundingClientRect().top <= 150)
+        .at(-1);
+      setActive(section?.id || "top");
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   const [open, setOpen] = useState(false);
   useEffect(() => {
     document.documentElement.classList.toggle(
@@ -32,7 +42,12 @@ export default function Navbar() {
         </a>
         <div id="links" className={open ? "links expanded" : "links"}>
           {Object.entries(links).map(([id, title]) => (
-            <a key={id} href={"#" + id} onClick={() => setOpen(false)}>
+            <a
+              aria-current={active === id ? "location" : undefined}
+              key={id}
+              href={"#" + id}
+              onClick={() => setOpen(false)}
+            >
               {title}
             </a>
           ))}
